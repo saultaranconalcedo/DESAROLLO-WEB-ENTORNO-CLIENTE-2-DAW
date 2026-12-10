@@ -25,7 +25,7 @@ function crearAlumno(){
     let nuevoAlumno = {
         id: alumnos.length + 1,
         nombre: nombre.value,
-        apellidos: apellidos,
+        apellidos: apellidos.value,
         edad: Number(edad.value),
         curso: curso.value,
     };
@@ -80,43 +80,33 @@ function buscarAlumno() {
     if (alumno) {
 
         resultado.textContent =
-            "Alumno encontrado: " +
-            alumno.nombre + " " +
-            alumno.apellidos;
-
+            "Alumno encontrado: " + alumno.nombre + " " + alumno.apellidos;
     } else {
-
         resultado.textContent = "Alumno no encontrado";
-
     }
 }
 
-function actualizarAlumno(id) {
-
-    let alumno = alumnos.find(function(alumno) {
-        return alumno.id === id;
+function actualizaralumno(){
+    let alumno = alumnos.find(function(alumno){
+        return alumno.id === id
     });
 
-    if (alumno) {
-
+    if (alumno){
         let nuevoNombre = prompt("Introduce el nuevo nombre:");
-
         let nuevosApellidos = prompt("Introduce los nuevos apellidos:");
-
         let nuevaEdad = prompt("Introduce la nueva edad:");
-
         let nuevoCurso = prompt("Introduce el nuevo curso:");
 
-        if (nuevoNombre !== null && nuevosApellidos !== null && nuevaEdad !== null && nuevoCurso !== null) {
+    if (nuevoNombre !== null && nuevosApellidos !== null && nuevaEdad !== null && nuevoCurso !== null) {
 
-            alumno.nombre = nuevoNombre;
-            alumno.apellidos = nuevosApellidos;
-            alumno.edad = Number(nuevaEdad);
-            alumno.curso = nuevoCurso;
+        alumno.nombre = nuevoNombre;
+        alumno.apellidos = nuevosApellidos;
+        alumno.edad = Number(nuevaEdad);
+        alumno.curso = nuevoCurso;
 
-            listarAlumnos();
-        }
+        listarAlumnos();
     }
+  }
 }
 
 function eliminarAlumno(id) {
