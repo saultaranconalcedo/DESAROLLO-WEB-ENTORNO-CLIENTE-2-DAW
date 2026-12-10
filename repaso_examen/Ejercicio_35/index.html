@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos</title>
+</head>
+<body>
+    <h1>Gestión de productos</h1>
+
+    <form id="formularioProducto">
+        <label>Nombre:</label>
+        <input type="text" id="nombre">
+
+        <label>Precio:</label>
+        <input type="number" id="precio" step="0.01">
+
+        <label>Stock:</label>
+        <input type="number" id="stock">
+
+        <label>Categoría:</label>
+        <input type="text" id="categoria">
+
+        <button type="submit" id="btnGuardar">Guardar</button>
+    </form>
+
+    <p id="resultado"></p>
+
+    <h2>Lista de productos</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaProductos"></tbody>
+    </table>
+
+    <script src="app.js"></script>
+</body>
+</html>
